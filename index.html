@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Колесо флирта — Romantic Blush</title>
+<style>
+  :root{
+    --bg:#fbf5f6;
+    --primary:#d76b9a;
+    --primary-dark:#c05588;
+    --muted:#6b6b78;
+    --card:#fff;
+    --paper:#fff7f9;
+    --text:#111122;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #fff8fb 0%, #fbf5f6 40%, #fff 100%);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px;
+    min-height:100vh;
+  }
+  h1{ margin:8px 0 6px; color:var(--primary); font-size:1.7rem; text-align:center; }
+  p.description{ max-width:780px; text-align:center; color:var(--muted); margin:0 0 18px; font-size:16px; line-height:1.45; }
+  #wheel-wrap{ position:relative; width:86vw; max-width:520px; margin:6px 0 12px; padding-top:86vw; }
+  @media(min-width:900px){ #wheel-wrap{ width:520px; padding-top:520px; } }
+  #wheel{ position:absolute; left:0; top:0; right:0; bottom:0; width:100%; height:100%; transform-origin:50% 50%; transition: transform 4s cubic-bezier(.25,.9,.16,1); will-change: transform; border-radius:50%; }
+  #pointer{ position:absolute; top:-26px; left:50%; transform:translateX(-50%); z-index:30; width:64px; height:64px; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+  #pointer .glow{ position:absolute; width:92px; height:92px; border-radius:50%; background: radial-gradient(circle, rgba(215,107,154,0.14), transparent 40%); top:-16px; left:50%; transform:translateX(-50%); filter: blur(6px); z-index:0; }
+  #pointer svg{ z-index:2; filter: drop-shadow(0 6px 14px rgba(199,86,140,0.14)); }
+  .controls{ display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; justify-content:center; }
+  button{ cursor:pointer; border:0; border-radius:12px; padding:12px 18px; font-weight:600; background:linear-gradient(180deg,var(--primary),var(--primary-dark)); color:#fff; box-shadow:0 10px 24px rgba(199,86,140,0.12); transition: transform .12s ease, box-shadow .12s; }
+  button:active{ transform:translateY(2px) scale(.997) }
+  button.secondary{ background:transparent; color:var(--primary); border:2px solid rgba(215,107,154,0.12); box-shadow:none; }
+  #card{ margin-top:20px; width:92%; max-width:520px; background: linear-gradient(180deg, rgba(255,250,253,1), rgba(255,245,249,1)); border-radius:16px; padding:18px; box-shadow:0 12px 28px rgba(11,12,42,0.08); color:var(--text); overflow:hidden; position:relative; display:none; }
+  #card:before{ content:""; position:absolute; right:-56px; top:-46px; width:160px; height:160px; transform:rotate(24deg); background: linear-gradient(135deg, rgba(215,107,154,0.05), rgba(215,107,154,0.01)); border-radius:6px; }
+  .card-header{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .cat-label{ background: linear-gradient(180deg,#ffdfe9, #fff0f6); padding:6px 12px; border-radius:999px; font-weight:700; color:var(--primary); box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02); font-size:0.95rem; }
+  .card-text{ margin-top:6px; font-size:1rem; line-height:1.45; color:#222; }
+  .card-footer{ margin-top:14px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .muted{ color:var(--muted); font-size:0.9rem; }
+  .pop-in{ animation: popIn .32s cubic-bezier(.2,.9,.3,1); }
+  @keyframes popIn{ from{ opacity:0; transform: translateY(10px) scale(.995) } to{ opacity:1; transform:none } }
+  @media(max-width:420px){ .cat-label{ font-size:0.88rem; padding:5px 10px; } #pointer{ width:54px; height:54px; top:-22px; } }
+</style>
+</head>
+<body>
+
+<h1>Колесо флирта</h1>
+<p class="description">
+  «Колесо флирта» — интерактивная игра для пар 18+, безопасное пространство для откровенных разговоров.
+</p>
+
+<div id="wheel-wrap">
+  <div id="pointer">
+    <div class="glow"></div>
+    <svg viewBox="0 0 24 24" width="64" height="64">
+      <path d="M12 21s-7.5-4.5-9.2-7.3C.9 10.8 4.2 6 8.4 6c1.7 0 3.3.9 3.6 2.2.3-1.3 1.9-2.2 3.6-2.2 4.2 0 7.5 4.8 5.6 7.7C19.5 16.5 12 21 12 21z" fill="#d76b9a" stroke="#fff" stroke-width="0.6"/>
+    </svg>
+  </div>
+
+  <svg id="wheel" viewBox="0 0 400 400">
+    <g transform="translate(200,200)">
+      <path d="M0,0 L0,-180 A180,180 0 0,1 180,0 Z" fill="#ffdfe9"></path>
+      <path d="M0,0 L180,0 A180,180 0 0,1 0,180 Z" fill="#ffe9f2"></path>
+      <path d="M0,0 L0,180 A180,180 0 0,1 -180,0 Z" fill="#e7f8fb"></path>
+      <path d="M0,0 L-180,0 A180,180 0 0,1 0,-180 Z" fill="#f3eaf6"></path>
+      <circle r="48" fill="#fff" stroke="rgba(11,12,42,0.04)" stroke-width="1"></circle>
+      <text x="82" y="-70" style="font-size:18px; fill:#0b0c2a; font-weight:700; text-anchor:middle;">Вопрос</text>
+      <text x="82" y="86" style="font-size:18px; fill:#0b0c2a; font-weight:700; text-anchor:middle;">Задание</text>
+      <text x="-82" y="86" style="font-size:18px; fill:#0b0c2a; font-weight:700; text-anchor:middle;">Юмор</text>
+      <text x="-82" y="-70" style="font-size:18px; fill:#0b0c2a; font-weight:700; text-anchor:middle;">Фантазия</text>
+      <g stroke="rgba(11,12,42,0.06)" stroke-width="1">
+        <path d="M0,0 L0,-180"></path>
+        <path d="M0,0 L180,0"></path>
+        <path d="M0,0 L0,180"></path>
+        <path d="M0,0 L-180,0"></path>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<div class="controls">
+  <button id="spin-btn">Крутить колесо</button>
+  <button id="skip-btn" class="secondary">Пропустить карточку</button>
+</div>
+
+<div id="card">
+  <div class="card-header">
+    <div class="cat-label" id="card-cat">Категория</div>
+    <div style="flex:1"></div>
+  </div>
+  <div class="card-text" id="card-text">Здесь появится карточка...</div>
+  <div class="card-footer"><div class="muted"></div></div>
+</div>
+
+<script>
+const QUESTIONS = [
+"Какие ласки тебе нравятся больше всего — лёгкие, страстные или нежные?",
+"Есть ли у тебя любимая зона прикосновений, о которой я не знаю?",
+"Любишь ли ты, когда я инициирую близость, или предпочитаешь делать первый шаг сам(а)?",
+"Какой способ проявления страсти тебя заводит сильнее всего?",
+"Есть ли у тебя «секретная» фантазия, о которой хотелось бы рассказать?",
+"Тебе нравится говорить о желаниях во время близости или молчать?",
+"Что для тебя важнее в сексе — эмоциональная близость или физическое удовольствие?",
+"Любишь ли ты эксперименты или предпочитаешь привычный сценарий?",
+"Есть ли позиция, которая для тебя самая любимая?",
+"Любишь ли ты интимные игры с лёгким элементом юмора или шутки в постели?",
+"Что тебя больше всего возбуждает — слова, прикосновения или взгляд?",
+"Есть ли что-то, что я делаю, что тебе особенно нравится, но ты никогда не говорил(а)?",
+"Что тебе важно слышать или чувствовать, чтобы полностью расслабиться?",
+"Любишь ли ты «медленное» сближение или предпочитаешь быстрый темп?",
+"Есть ли место или обстановка, где тебе особенно хочется близости?",
+"Какой комплимент о твоём теле или поведении возбуждает тебя больше всего?",
+"Любишь ли ты ролевые игры или фантазии?",
+"Есть ли эротическая игра или практика, которую ты хотел(а) бы попробовать вместе?",
+"Что тебя больше всего возбуждает в прикосновениях партнёра к шее или ушам?",
+"Любишь ли ты, когда я шепчу тебе что-то во время близости?",
+"Какие ощущения тебе нравятся — лёгкое касание, давление, нежные поглаживания?",
+"Есть ли звук или слово, которое тебя особенно заводит?",
+"Тебе нравится «дразнить» партнёра или быть в роли, когда тебя дразнят?",
+"Любишь ли ты секс в разных местах дома или предпочитаешь привычное место?",
+"Что для тебя важнее — эмоции или физическое возбуждение?",
+"Любишь ли ты интимные игры с элементом неожиданности?",
+"Есть ли что-то, что тебе нравится, но ты стесняешься об этом сказать?",
+"Как тебе комфортнее — интимная близость с разговором или в тишине?",
+"Какие фантазии тебе нравятся больше — романтические или страстные/дикие?",
+"Что для тебя значит идеальная интимная близость?"
+];
+
+const TASKS = [
+"Флирт на слух. Скажи партнёру фразу, которая звучит как флирт, но не содержит прямых слов о теле.",
+"Секрет жеста. Придумай один жест, который будет означать «я хочу тебя» — покажи партнёру.",
+"Температура. Найди способ «нагревать» или «охлаждать» партнёра без слов (дыханием, взглядом, движением).",
+"Открой глаза. Один закрывает глаза, второй описывает словами, как выглядит его лицо, руки, губы — медленно, с вниманием.",
+"Слово на теле. Скажи одно слово, которое у тебя ассоциируется с телом партнёра. Объясни, почему.",
+"Мини-интервью. Задай партнёру три вопроса про то, как он(а) любит, когда к нему прикасаются.",
+"Запретная улыбка. Попробуйте 30 секунд смотреть друг на друга и не улыбаться. Кто первый засмеётся — выполняет комплимент.",
+"Сексуальный тост. Придумайте короткий шуточный тост в честь ваших желаний.",
+"Расслабь плечи. Один слегка массирует плечи другого и говорит: «Отпусти всё лишнее». Потом поменяйтесь.",
+"Симфония дыхания. Один дышит ровно, другой подстраивается под его ритм. Почувствуйте, как соединяются движения.",
+"Карта удовольствия. Нарисуйте (пальцем на руке партнёра) три точки, где вам нравятся прикосновения.",
+"Похвала телу. По очереди скажите три фразы: «Мне нравится, как выглядит твоё...», «Мне приятно, когда ты...», «Я люблю твои...»",
+"Угадай фантазию. Один загадал фантазию, второй задаёт наводящие вопросы, чтобы догадаться.",
+"Переводчик желаний. Объясни своё желание без слов — только мимикой и движением рук.",
+"Обмен взглядами. В течение минуты говорите глазами — без слов, без прикосновений. Потом поделитесь, что почувствовали.",
+"Ритуал сближения. Придумайте короткий «ритуал» — как вы будете начинать каждый романтический вечер.",
+"Слова на ощупь. Напиши пальцем на коже партнёра слово, описывающее твоё настроение. Пусть он угадает.",
+"Тёплый воздух. Поднеси губы к шее партнёра и просто подыши — не касайся.",
+"Обмен ролями. Один становится «проводником удовольствия» — говорит, где и как прикасаться, другой следует указаниям.",
+"Мечта на завтра. Сформулируйте одно интимное желание, которое хотите воплотить в ближайшее время."
+];
+
+const HUMOR = [
+"Что самое смешное или нелепое случалось с тобой во время романтического момента?",
+"Если бы у нашей пары было «сексуальное прозвище», как бы оно звучало?",
+"Какая песня лучше всего описывает наш флирт?",
+"Какое комплимент тебе когда-либо делали, от которого хотелось и смеяться, и краснеть?",
+"Какое романтическое клише ты бы точно не хотел(а) повторять?",
+"Если бы мы попали в комедию про отношения, кто из нас был бы «серьёзным», а кто «хаосом»?",
+"Что самое неловкое ты когда-либо говорил(а) в момент флирта?",
+"Если бы твой способ флиртовать был животным — кто бы это был?",
+"Что смешного или неожиданного ты делаешь, когда волнуешься на свидании?",
+"Какое «интимное слово» звучит для тебя так забавно, что невозможно не улыбнуться?",
+"Если бы ты мог(ла) добавить «инструкцию по эксплуатации» к себе в отношениях — что бы там было?",
+"Какая деталь или привычка партнёра тебя и раздражает, и умиляет одновременно?",
+"Какое выдуманное “звание” ты бы дал(а) себе в теме любви (например, «Главный эксперт по поцелуям»)?",
+"Что из наших романтических или интимных моментов точно можно вставить в комедийный сериал?",
+"Если бы ты мог(ла) превратить один наш флирт в сцену мультфильма — как бы она выглядела?"
+];
+
+const FANTASY = [
+"Если бы ты мог(ла) на один вечер стать героем любого любовного романа или фильма — кто бы это был?",
+"Как ты представляешь идеальный «день страсти» — без конкретных деталей, но с ощущениями и настроением?",
+"В какой момент ты чувствуешь себя особенно привлекательным(ой)?",
+"Что в поведении партнёра мгновенно вызывает у тебя интерес и внимание?",
+"Какая песня или мелодия у тебя ассоциируется с притяжением?",
+"Если бы можно было телепортироваться в любое место для уединения — куда бы ты нас перенёс(ла)?",
+"Что тебе кажется самым волнующим в ожидании близости?",
+"Что тебе важнее — спонтанность или атмосфера, к которой вы готовитесь заранее?",
+"Как бы ты хотел(а), чтобы партнёр показывал своё желание — словами, взглядами или действиями?",
+"Есть ли у тебя образ идеального вечера, когда между вами царит полное взаимопонимание?",
+"Какая фантазия кажется тебе красивой, даже если она останется только в воображении?",
+"Как ты думаешь, какие чувства должны быть в основе любой страсти?",
+"Если бы мы могли «приостановить время» в одном особенном моменте, какой бы ты выбрал(а)?",
+"Какой запах, звук или образ для тебя связан с ощущением притяжения?",
+"Если бы ты мог(ла) подарить мне одно чувство — что бы это было: желание, уверенность, нежность или азарт?"
+];
+
+const CATEGORY_ORDER = ["Вопрос", "Задание", "Юмор", "Фантазия"];
+
+function getRandomCard(category){
+  let arr;
+  switch(category){
+    case "Вопрос": arr = QUESTIONS; break;
+    case "Задание": arr = TASKS; break;
+    case "Юмор": arr = HUMOR; break;
+    case "Фантазия": arr = FANTASY; break;
+  }
+  const idx = Math.floor(Math.random()*arr.length);
+  return arr[idx];
+}
+
+const wheel = document.getElementById("wheel");
+const card = document.getElementById("card");
+const cardCat = document.getElementById("card-cat");
+const cardText = document.getElementById("card-text");
+const spinBtn = document.getElementById("spin-btn");
+const skipBtn = document.getElementById("skip-btn");
+
+let spinning = false;
+let currentCategory = null;
+
+function spinWheel(){
+  if(spinning) return;
+  spinning = true;
+
+  // Выбираем случайный угол
+  const spins = Math.floor(Math.random()*4)+4; // 4–7 оборотов
+  const extra = Math.random()*360;
+  const rotateDeg = spins*360 + extra;
+
+  // Определяем категорию по секторам (каждый по 90°)
+  const sector = Math.floor(((360-extra)%360)/90);
+  currentCategory = CATEGORY_ORDER[sector];
+
+  wheel.style.transition = "transform 2s cubic-bezier(.25,.9,.16,1)";
+  wheel.style.transform = `rotate(${rotateDeg}deg)`;
+
+  setTimeout(()=>{
+    showCard(currentCategory);
+    spinning = false;
+  }, 4100);
+}
+
+function showCard(category){
+  cardCat.textContent = category;
+  cardText.textContent = getRandomCard(category);
+  card.style.display = "block";
+  card.classList.add("pop-in");
+  setTimeout(()=> card.classList.remove("pop-in"), 400);
+}
+
+spinBtn.addEventListener("click", spinWheel);
+skipBtn.addEventListener("click", ()=> {
+  if(currentCategory) showCard(currentCategory);
+});
+</script>
+
+</body>
+</html>
